@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shay & Nazhad</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0d0d0d;display:flex;justify-content:center;min-height:100vh;overflow-x:hidden;font-family:system-ui,sans-serif}
+body.locked{overflow:hidden;height:100dvh}
+.w{width:100%;max-width:480px;background:#f5ede0;overflow-x:hidden;position:relative}
+.b{position:relative;width:100%;height:100dvh;overflow:hidden;background:#f5ede0}
+.in{position:absolute;inset:0;opacity:0;transform:scale(.95);transition:opacity 2s 1.1s,transform 2.3s cubic-bezier(.22,1,.36,1) 1.1s;z-index:1}
+.in img,.ev img{width:100%;height:100%;object-fit:cover;display:block}
+#fw{position:absolute;top:11%;left:20%;width:60%;height:40%;pointer-events:none;z-index:2;mix-blend-mode:screen}
+#fb{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:3}
+.pt{position:absolute;top:-30px;opacity:0}
+.ev{position:absolute;inset:0;z-index:4;transition:transform 2.2s 1s,opacity 1.6s 1.5s}
+.l1,.l2{position:absolute;top:50%;left:50%;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%) scale(0);opacity:0;pointer-events:none;transition:transform 1.8s,opacity 1s}
+.l1{background:radial-gradient(circle,rgba(255,245,200,.35),rgba(255,215,110,.18) 35%,transparent 85%);mix-blend-mode:screen;z-index:5}
+.l2{background:radial-gradient(circle,rgba(255,252,230,.4),rgba(255,220,130,.2) 40%,transparent 90%);mix-blend-mode:soft-light;z-index:6}
+.b.op .l1{opacity:1;transform:translate(-50%,-50%) scale(110)}
+.b.op .l2{opacity:1;transform:translate(-50%,-50%) scale(120)}
+.btn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:130px;height:130px;border-radius:50%;z-index:7;cursor:pointer;animation:p 2.2s infinite ease-in-out}
+@keyframes p{0%,100%{transform:translate(-50%,-50%) scale(1);box-shadow:0 0 18px rgba(255,205,90,.3)}50%{transform:translate(-50%,-50%) scale(1.06);box-shadow:0 0 38px rgba(255,215,105,.85)}}
+.b.ed .btn{display:none}
+.b.ed .ev{transform:scale(1.14);opacity:0;pointer-events:none}
+.b.ed .l1,.b.ed .l2{opacity:0}
+.b.ed .in{opacity:1;transform:scale(1)}
+.m-btn{position:fixed;top:14px;left:14px;width:38px;height:38px;border-radius:50%;background:rgba(249,239,224,.92);border:1.5px solid #cba35c;color:#5b2c25;display:none;align-items:center;justify-content:center;font-size:16px;cursor:pointer;z-index:50;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+.m-btn.sh{display:flex}
+.ex{display:none;background:#f5ede0;position:relative;z-index:3;margin-top:-12px}
+.ex.sh{display:block}
+.mg-wrap{position:relative;width:100%}
+.slice{width:100%;height:auto;display:block;position:relative}
+.rv{opacity:0;transform:translateY(32px);transition:opacity 1.1s ease-out,transform 1.2s ease-out}
+.rv.vis{opacity:1;transform:translateY(0)}
+.map-link{position:absolute;left:16%;right:16%;bottom:47%;height:4.5%;z-index:5;cursor:pointer}
+.cd-box{position:absolute;left:16.5%;right:16.5%;bottom:43.35%;display:flex;justify-content:space-between;direction:ltr;z-index:10;pointer-events:none}
+.cd-item{width:19.8%;aspect-ratio:1/1;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fffef9,#f9efe0 68%,#eedbc0);border:1.5px solid #cba35c;box-shadow:0 2px 5px rgba(91,44,37,.15);display:flex;flex-direction:column;justify-content:center;align-items:center}
+.cd-item.sec{border-color:#d4af37;animation:tk 1s infinite}
+@keyframes tk{50%{transform:scale(1.04)}}
+.cd-num{font-size:clamp(10.5px,2.9vw,14px);font-weight:800;color:#5b2c25}
+.cd-lbl{font-size:clamp(4.6px,1.25vw,6.4px);font-weight:700;text-transform:uppercase;color:#8c5a2b;margin-top:2px}
+.rsvp-in{position:absolute;left:21%;right:21%;bottom:13.65%;height:2.1%;background:#fbf6ec;border:none;border-radius:999px;outline:none;text-align:center;color:#5b2c25;font-weight:700;font-size:12px;z-index:6}
+.rsvp-btn{position:absolute;left:27%;right:27%;bottom:10.9%;height:2.2%;background:transparent;border:none;cursor:pointer;z-index:6}
+.rsvp-msg{position:absolute;left:18%;right:18%;bottom:9.3%;text-align:center;color:#2c5e3b;font-weight:800;font-size:11px;display:none;z-index:6}
+</style>
+</head>
+<body class="locked">
+<video id="bg" loop playsinline preload="auto" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none"></video>
+<button class="m-btn" id="mb">🔊</button>
+<div class="w">
+  <div class="b" id="b">
+    <div class="in"><img id="i2"></div>
+    <canvas id="fw"></canvas><div id="fb"></div>
+    <div class="ev"><img id="i1"></div>
+    <div class="l1"></div><div class="l2"></div><div class="btn" id="bt"></div>
+  </div>
+  <div class="ex" id="ex">
+    <div class="mg-wrap">
+      <div id="sl"></div>
+      <a class="map-link" href="https://google.com" target="_blank"></a>
+      <div class="cd-box rv">
+        <div class="cd-item"><span class="cd-num" id="cdD">00</span><span class="cd-lbl">Days</span></div>
+        <div class="cd-item"><span class="cd-num" id="cdH">00</span><span class="cd-lbl">Hours</span></div>
+        <div class="cd-item"><span class="cd-num" id="cdM">00</span><span class="cd-lbl">Minutes</span></div>
+        <div class="cd-item sec"><span class="cd-num" id="cdS">00</span><span class="cd-lbl">Seconds</span></div>
+      </div>
+      <input class="rsvp-in rv" id="rIn" type="text" placeholder="ناو یان نامەکەت بنووسە...">
+      <button class="rsvp-btn" id="rBt" type="button"></button>
+      <div class="rsvp-msg" id="rMg">سوپاس، ئامادەبوونتان پشتڕاست کرایەوە!</div>
+    </div>
+  </div>
+</div>
+<script>
+const u="https://files."+"catbox.moe/",$=id=>document.getElementById(id);
+$("i1").src=u+"753zks.jpeg";$("i2").src=u+"19yyk1.jpeg";
+const au=$("bg"),mb=$("mb");au.src=u+"734kc3.mov";
+let ld=0;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("vis");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+function blend(img,sy,sh,dw,ov){
+  const t=document.createElement("canvas");t.width=dw;t.height=sh*(dw/img.width);
+  const tx=t.getContext("2d");tx.drawImage(img,0,sy,img.width,sh,0,0,t.width,t.height);
+  tx.globalCompositeOperation="destination-in";
+  const gr=tx.createLinearGradient(0,0,0,ov);gr.addColorStop(0,"rgba(0,0,0,0)");gr.addColorStop(1,"rgba(0,0,0,1)");
+  tx.fillStyle=gr;tx.fillRect(0,0,t.width,t.height);return t;
+}
+const imgs=["h6svsc.jpeg","l2pf4y.jpeg","t389w4.jpeg","udx9oh.jpeg","2bhm8x.jpeg"].map(s=>{const im=new Image();im.onload=()=>{if(++ld===5)build()};im.src=u+s;return im});
+function build(){
+  const sw=imgs[0].width,ov=48,cuts=[{sy:.02,sh:.74},{sy:.06,sh:.68},{sy:.06,sh:.72},{sy:.05,sh:.71},{sy:.06,sh:.94}];
+  imgs.forEach((im,i)=>{const c=blend(im,im.height*cuts[i].sy,im.height*cuts[i].sh,sw,ov);c.className="slice rv";if(i>0)c.style.marginTop=-(ov/sw*100)+"%";$("sl").appendChild(c);io.observe(c)});
+}
+const evD=new Date("2027-01-15T19:00:00").getTime(),pad=n=>String(n).padStart(2,"0");
+setInterval(()=>{const d=Math.max(0,evD-Date.now());$("cdD").textContent=pad(Math.floor(d/864e5));$("cdH").textContent=pad(Math.floor(d/36e5%24));$("cdM").textContent=pad(Math.floor(d/6e4%60));$("cdS").textContent=pad(Math.floor(d/1e3%60))},1e3);
+$("rBt").onclick=()=>{if(!$("rIn").value.trim()){$("rIn").focus();return}$("rMg").style.display="block";$("rIn").disabled=true};
+mb.onclick=()=>{au.paused?(au.play(),mb.textContent="🔊"):(au.pause(),mb.textContent="🔇")};
+const b=$("b"),fb=$("fb"),cv=$("fw"),cx=cv.getContext("2d");let ok=0,pt=[],fw=0,g=0;
+function flw(){
+  const p=document.createElement("div");p.className="pt";g++;
+  const z=Math.random()*8+11,x=Math.random()*74+13,du=Math.random()*2+3.8,sw=(Math.random()-.5)*90,ly=(b.clientHeight||innerHeight)*(Math.random()*.18+.82);
+  const c=[["#ffe4ec","#ffb8cb","#f48fa8"],["#ffd6e2","#ffa4bd","#eb7d99"],["#fff","#fff0f5","#ffd9e4"]][g%3];
+  p.style.cssText=`width:${z}px;height:${z*.82}px;left:${x}%`;
+  p.innerHTML=`<svg viewBox="0 0 40 34"><defs><radialGradient id="g${g}"><stop offset="0%" stop-color="${c[0]}"/><stop offset="65%" stop-color="${c[1]}"/><stop offset="100%" stop-color="${c[2]}"/></radialGradient></defs><path d="M20,3C31,1 39,10 37,20C35,29 25,33 17,31C8,29 2,21 4,12C6,5 13,4 20,3Z" fill="url(#g${g})"/></svg>`;
+  fb.appendChild(p);p.animate([{transform:"translate(0,0)",opacity:0},{transform:`translate(${sw*.4}px,${ly*.22}px) rotate(55deg)`,opacity:.9,offset:.22},{transform:`translate(${-sw*.35}px,${ly*.52}px) rotate(130deg)`,opacity:.9,offset:.52},{transform:`translate(${sw*.15}px,${ly}px) rotate(240deg)`,opacity:0}],{duration:du*1e3,fill:"forwards"}).onfinish=()=>p.remove();
+}
+function bm(x,y){for(let i=0;i<48;i++){const a=6.28/48*i,sp=Math.random()*2.4+1.1;pt.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,a:1,d:.015,c:["#ffd700","#fff3b0","#ff9eb7","#ffb703","#fff","#ff758f"][i%6],s:Math.random()*2+1.5})}}
+function lp(){if(!fw&&!pt.length)return;cx.clearRect(0,0,cv.width,cv.height);for(let i=pt.length-1;i>=0;i--){const p=pt[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.a-=p.d;if(p.a<=0)pt.splice(i,1);else{cx.globalAlpha=p.a;cx.beginPath();cx.arc(p.x,p.y,p.s,0,6.28);cx.fillStyle=p.c;cx.fill()}}requestAnimationFrame(lp)}
+function rf(){cv.width=cv.offsetWidth;cv.height=cv.offsetHeight;fw=1;lp();[[.3,.35,0],[.72,.28,650],[.5,.22,1350],[.28,.45,2100]].forEach(s=>setTimeout(()=>bm(cv.width*s[0],cv.height*s[1]),s[2]));setTimeout(()=>fw=0,4500)}
+$("bt").onclick=()=>{if(ok)return;ok=1;au.play();mb.classList.add("sh");b.classList.add("op");setTimeout(()=>{b.classList.add("ed");document.body.classList.remove("locked");$("ex").classList.add("sh");setTimeout(()=>{const iv=setInterval(flw,110);setTimeout(()=>{clearInterval(iv);setTimeout(rf,2e3)},5e3)},800)},1100)};
+</script>
+</body>
+</html>
